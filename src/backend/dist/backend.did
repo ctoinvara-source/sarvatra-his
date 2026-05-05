@@ -1,0 +1,371 @@
+type UserRole = 
+ variant {
+   Admin;
+   Engineer;
+   MissionDirector;
+   Viewer;
+ };
+type UserInfo = 
+ record {
+   createdAt: Timestamp;
+   department: opt Department;
+   displayName: text;
+   id: UserId;
+   isActive: bool;
+   lastLogin: opt Timestamp;
+   role: UserRole;
+ };
+type UserId = text;
+type UpdateUserPayload = 
+ record {
+   department: opt Department;
+   displayName: opt text;
+   isActive: opt bool;
+   role: opt UserRole;
+ };
+type Timestamp = int;
+type TelemetryPoint = 
+ record {
+   metric: text;
+   timestamp: Timestamp;
+   unit: text;
+   value: float64;
+ };
+type SystemsData = 
+ record {
+   checksumValid: bool;
+   cpuLoad: float64;
+   id: text;
+   memoryUsage: float64;
+   powerBudget: float64;
+   thermalLoad: float64;
+   timestamp: int;
+ };
+type SitaraSimRun = 
+ record {
+   dispersionStats: text;
+   id: nat;
+   inputParams: text;
+   maxAltitude: float64;
+   maxPitch: float64;
+   maxRoll: float64;
+   maxVelocity: float64;
+   maxYaw: float64;
+   missionProfile: text;
+   simulationType: text;
+   status: text;
+   timestamp: int;
+   trajectoryPoints: text;
+   vehicleType: text;
+   windBias: float64;
+ };
+type SimResult = 
+ record {
+   department: text;
+   id: text;
+   metric1Name: text;
+   metric1Value: float64;
+   metric2Name: text;
+   metric2Value: float64;
+   metric3Name: text;
+   metric3Value: float64;
+   notes: text;
+   status: text;
+   timestamp: int;
+ };
+type SessionId = text;
+type Session = 
+ record {
+   createdAt: Timestamp;
+   department: opt Department;
+   expiresAt: Timestamp;
+   id: SessionId;
+   role: UserRole;
+   userId: UserId;
+ };
+type ScenarioProfile = 
+ record {
+   apogeeAltitude: float64;
+   description: text;
+   id: nat;
+   launchSite: text;
+   missionDate: text;
+   missionName: text;
+   objectives: text;
+   perigeeAltitude: float64;
+   totalDuration: float64;
+   trajectoryData: text;
+   vehicleType: text;
+ };
+type RoverState = 
+ record {
+   drag: float64;
+   friction: float64;
+   heading: float64;
+   health: float64;
+   id: text;
+   mass: float64;
+   speed: float64;
+   status: text;
+   timestamp: int;
+   vx: float64;
+   vy: float64;
+   vz: float64;
+   x: float64;
+   y: float64;
+   z: float64;
+ };
+type RoboticsData = 
+ record {
+   endEffectorX: float64;
+   endEffectorY: float64;
+   endEffectorZ: float64;
+   id: text;
+   joint1: float64;
+   joint2: float64;
+   joint3: float64;
+   joint4: float64;
+   payload: float64;
+   timestamp: int;
+ };
+type PowerData = 
+ record {
+   batteryCharge: float64;
+   coolingMode: text;
+   id: text;
+   powerLoad: float64;
+   solarInput: float64;
+   temperature: float64;
+   timestamp: int;
+ };
+type PhysicsSimRun = 
+ record {
+   collisionDetected: bool;
+   duration: float64;
+   id: nat;
+   riskZones: text;
+   timeStep: float64;
+   timestamp: int;
+   trajectoryPoints: text;
+   vehicleType: text;
+ };
+type NavigationData = 
+ record {
+   altitude: float64;
+   fuelLevel: float64;
+   heading: float64;
+   id: text;
+   latitude: float64;
+   longitude: float64;
+   timestamp: int;
+   velocity: float64;
+ };
+type ModuleState = 
+ record {
+   department: Department;
+   enabled: bool;
+   moduleName: text;
+   updatedAt: Timestamp;
+   updatedBy: UserId;
+ };
+type MissionData = 
+ record {
+   completionPercent: float64;
+   crewStatus: text;
+   id: text;
+   missionDuration: nat;
+   missionPhase: text;
+   objectives: text;
+   timestamp: int;
+ };
+type LoginResult = 
+ variant {
+   InvalidCredentials;
+   Ok: Session;
+   UserInactive;
+ };
+type LogType = 
+ variant {
+   AIDecision;
+   Alert;
+   Command;
+   Error;
+   System;
+   UserAction;
+ };
+type LogFilter = 
+ record {
+   department: opt Department;
+   fromTime: opt Timestamp;
+   logType: opt LogType;
+   searchText: opt text;
+   toTime: opt Timestamp;
+   userId: opt UserId;
+ };
+type LogEntry = 
+ record {
+   department: opt Department;
+   id: nat;
+   logType: LogType;
+   message: text;
+   metadata: opt text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type Department = 
+ variant {
+   AISoftware;
+   Communications;
+   MissionDirector;
+   Navigation;
+   PowerThermal;
+   Robotics;
+   SystemsEngineering;
+ };
+type CreateUserPayload = 
+ record {
+   department: opt Department;
+   displayName: text;
+   id: UserId;
+   passwordHash: text;
+   role: UserRole;
+ };
+type CommunicationsData = 
+ record {
+   dataRate: float64;
+   downlinkFreq: float64;
+   encryptionStatus: text;
+   id: text;
+   signalStrength: float64;
+   timestamp: int;
+   uplinkFreq: float64;
+ };
+type CommandStatus = 
+ variant {
+   Completed;
+   Executing;
+   Failed;
+   Overridden;
+   Pending;
+ };
+type Command = 
+ record {
+   command: text;
+   department: Department;
+   id: nat;
+   issuedAt: Timestamp;
+   issuedBy: UserId;
+   overriddenBy: opt UserId;
+   overrideReason: opt text;
+   parameters: opt text;
+   resolvedAt: opt Timestamp;
+   status: CommandStatus;
+ };
+type AlertSeverity = 
+ variant {
+   Critical;
+   Info;
+   Warning;
+ };
+type Alert = 
+ record {
+   acknowledged: bool;
+   acknowledgedAt: opt Timestamp;
+   acknowledgedBy: opt UserId;
+   createdAt: Timestamp;
+   department: Department;
+   id: nat;
+   message: text;
+   severity: AlertSeverity;
+   title: text;
+ };
+type ActivityEntry = 
+ record {
+   action: text;
+   department: opt Department;
+   details: opt text;
+   id: nat;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type AIDecision = 
+ record {
+   decisionType: text;
+   id: nat;
+   metadata: text;
+   riskLevel: text;
+   status: text;
+   suggestion: text;
+   timestamp: int;
+ };
+type AIData = 
+ record {
+   accuracy: float64;
+   datasetSize: nat;
+   id: text;
+   inferenceLatency: float64;
+   modelName: text;
+   pipelineStatus: text;
+   timestamp: int;
+ };
+service : {
+  acknowledgeAlert: (sessionId: SessionId, alertId: nat) -> (bool);
+  addLog: (sessionId: SessionId, department: opt Department, logType:
+   LogType, message: text, metadata: opt text) -> (nat);
+  createAlert: (sessionId: SessionId, department: Department, severity:
+   AlertSeverity, title: text, message: text) -> (nat);
+  createUser: (sessionId: SessionId, payload: CreateUserPayload) -> (bool);
+  deleteUser: (sessionId: SessionId, userId: UserId) -> (bool);
+  getAIData: () -> (vec AIData) query;
+  getAIDecisions: (n: nat) -> (vec AIDecision) query;
+  getActivityStream: (sessionId: SessionId, limit: nat) ->
+   (vec ActivityEntry) query;
+  getAlerts: (sessionId: SessionId, department: opt Department) ->
+   (vec Alert) query;
+  getCommands: (sessionId: SessionId, department: opt Department) ->
+   (vec Command) query;
+  getCommunicationsData: () -> (vec CommunicationsData) query;
+  getLogs: (sessionId: SessionId, filter: LogFilter) -> (vec LogEntry) query;
+  getMissionData: () -> (vec MissionData) query;
+  getModuleStates: (sessionId: SessionId) -> (vec ModuleState) query;
+  getNavigationData: () -> (vec NavigationData) query;
+  getPhysicsSimRuns: (n: nat) -> (vec PhysicsSimRun) query;
+  getPowerData: () -> (vec PowerData) query;
+  getRecentAIDecisions: (n: nat) -> (vec AIDecision) query;
+  getRoboticsData: () -> (vec RoboticsData) query;
+  getRoverHistory: (n: nat) -> (vec RoverState) query;
+  getScenarioProfiles: () -> (vec ScenarioProfile) query;
+  getSimResults: (department: opt text) -> (vec SimResult) query;
+  getSitaraSimRuns: () -> (vec SitaraSimRun) query;
+  getSystemsData: () -> (vec SystemsData) query;
+  getTelemetry: (sessionId: SessionId, department: Department, metric:
+   text) -> (vec TelemetryPoint) query;
+  getUsers: (sessionId: SessionId) -> (vec UserInfo);
+  issueCommand: (sessionId: SessionId, department: Department, command: 
+   text, parameters: opt text) -> (nat);
+  login: (username: text, passwordHash: text) -> (LoginResult);
+  logout: (sessionId: SessionId) -> ();
+  overrideCommand: (sessionId: SessionId, commandId: nat, reason: text) ->
+   (bool);
+  resetPassword: (sessionId: SessionId, userId: UserId, newPasswordHash:
+   text) -> (bool);
+  saveAIData: (data: AIData) -> (AIData);
+  saveAIDecision: (decision: AIDecision) -> (nat);
+  saveCommunicationsData: (data: CommunicationsData) -> (CommunicationsData);
+  saveMissionData: (data: MissionData) -> (MissionData);
+  saveNavigationData: (data: NavigationData) -> (NavigationData);
+  savePhysicsSimRun: (simRun: PhysicsSimRun) -> (nat);
+  savePowerData: (data: PowerData) -> (PowerData);
+  saveRoboticsData: (data: RoboticsData) -> (RoboticsData);
+  saveRoverState: (state: RoverState) -> (RoverState);
+  saveSimResult: (result: SimResult) -> (SimResult);
+  saveSitaraSimRun: (simRun: SitaraSimRun) -> (nat);
+  saveSystemsData: (data: SystemsData) -> (SystemsData);
+  searchLogs: (sessionId: SessionId, searchTerm: text) ->
+   (vec LogEntry) query;
+  toggleModule: (sessionId: SessionId, department: Department, moduleName:
+   text, enabled: bool) -> ();
+  updateUser: (sessionId: SessionId, userId: UserId, payload:
+   UpdateUserPayload) -> (bool);
+  validateSession: (sessionId: SessionId) -> (opt UserInfo) query;
+}

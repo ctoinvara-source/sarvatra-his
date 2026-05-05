@@ -1,0 +1,394 @@
+// Version: 1.0.0
+type AIData__716952958 =
+  {
+    accuracy : Float;
+    datasetSize : Nat;
+    id : Text;
+    inferenceLatency : Float;
+    modelName : Text;
+    pipelineStatus : Text;
+    timestamp : Int
+  };
+type AIDecision__939000140 =
+  {
+    decisionType : Text;
+    id : Nat;
+    metadata : Text;
+    riskLevel : Text;
+    status : Text;
+    suggestion : Text;
+    timestamp : Int
+  };
+type ActivityEntry__793221130 =
+  {
+    action : Text;
+    department : ?Department__334579546;
+    details : ?Text;
+    id : Nat;
+    timestamp : Timestamp__696410451;
+    userId : UserId__610038562
+  };
+type AlertSeverity__79636275 = {#Critical; #Info; #Warning};
+type AlertSeverity__930507924 = AlertSeverity__79636275;
+type Alert__197074414 =
+  {
+    acknowledged : Bool;
+    acknowledgedAt : ?Timestamp__696410451;
+    acknowledgedBy : ?UserId__610038562;
+    createdAt : Timestamp__696410451;
+    department : Department__334579546;
+    id : Nat;
+    message : Text;
+    severity : AlertSeverity__930507924;
+    title : Text
+  };
+type CommandStatus__510678736 =
+  {#Completed; #Executing; #Failed; #Overridden; #Pending};
+type CommandStatus__714004454 = CommandStatus__510678736;
+type Command__632355602 =
+  {
+    command : Text;
+    department : Department__334579546;
+    id : Nat;
+    issuedAt : Timestamp__696410451;
+    issuedBy : UserId__610038562;
+    overriddenBy : ?UserId__610038562;
+    overrideReason : ?Text;
+    parameters : ?Text;
+    resolvedAt : ?Timestamp__696410451;
+    status : CommandStatus__714004454
+  };
+type CommunicationsData__1033450009 =
+  {
+    dataRate : Float;
+    downlinkFreq : Float;
+    encryptionStatus : Text;
+    id : Text;
+    signalStrength : Float;
+    timestamp : Int;
+    uplinkFreq : Float
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Department__155835249 = Department__825876972;
+type Department__334579546 = Department__825876972;
+type Department__825876972 =
+  {
+    #AISoftware;
+    #Communications;
+    #MissionDirector;
+    #Navigation;
+    #PowerThermal;
+    #Robotics;
+    #SystemsEngineering
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LogEntry__553484552 =
+  {
+    department : ?Department__334579546;
+    id : Nat;
+    logType : LogType__267792054;
+    message : Text;
+    metadata : ?Text;
+    timestamp : Timestamp__696410451;
+    userId : UserId__610038562
+  };
+type LogType__267792054 = LogType__425518598;
+type LogType__425518598 =
+  {#AIDecision; #Alert; #Command; #Error; #System; #UserAction};
+type MissionData__542783805 =
+  {
+    completionPercent : Float;
+    crewStatus : Text;
+    id : Text;
+    missionDuration : Nat;
+    missionPhase : Text;
+    objectives : Text;
+    timestamp : Int
+  };
+type ModuleState__474185413 =
+  {
+    department : Department__334579546;
+    enabled : Bool;
+    moduleName : Text;
+    updatedAt : Timestamp__696410451;
+    updatedBy : UserId__610038562
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NavigationData__1042539788 =
+  {
+    altitude : Float;
+    fuelLevel : Float;
+    heading : Float;
+    id : Text;
+    latitude : Float;
+    longitude : Float;
+    timestamp : Int;
+    velocity : Float
+  };
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PhysicsSimRun__811372081 =
+  {
+    collisionDetected : Bool;
+    duration : Float;
+    id : Nat;
+    riskZones : Text;
+    timeStep : Float;
+    timestamp : Int;
+    trajectoryPoints : Text;
+    vehicleType : Text
+  };
+type PowerData__76371261 =
+  {
+    batteryCharge : Float;
+    coolingMode : Text;
+    id : Text;
+    powerLoad : Float;
+    solarInput : Float;
+    temperature : Float;
+    timestamp : Int
+  };
+type RoboticsData__701759973 =
+  {
+    endEffectorX : Float;
+    endEffectorY : Float;
+    endEffectorZ : Float;
+    id : Text;
+    joint1 : Float;
+    joint2 : Float;
+    joint3 : Float;
+    joint4 : Float;
+    payload : Float;
+    timestamp : Int
+  };
+type RoverState__498696800 =
+  {
+    drag : Float;
+    friction : Float;
+    heading : Float;
+    health : Float;
+    id : Text;
+    mass : Float;
+    speed : Float;
+    status : Text;
+    timestamp : Int;
+    vx : Float;
+    vy : Float;
+    vz : Float;
+    x : Float;
+    y : Float;
+    z : Float
+  };
+type ScenarioProfile__892699808 =
+  {
+    apogeeAltitude : Float;
+    description : Text;
+    id : Nat;
+    launchSite : Text;
+    missionDate : Text;
+    missionName : Text;
+    objectives : Text;
+    perigeeAltitude : Float;
+    totalDuration : Float;
+    trajectoryData : Text;
+    vehicleType : Text
+  };
+type SessionId__1031006759 = SessionId__1052913375;
+type SessionId__1052913375 = Text;
+type Session__71599859 =
+  {
+    createdAt : Timestamp__608627923;
+    department : ?Department__155835249;
+    expiresAt : Timestamp__608627923;
+    id : SessionId__1031006759;
+    role : UserRole__549269184;
+    userId : UserId__911210446
+  };
+type SimResult__18783523 =
+  {
+    department : Text;
+    id : Text;
+    metric1Name : Text;
+    metric1Value : Float;
+    metric2Name : Text;
+    metric2Value : Float;
+    metric3Name : Text;
+    metric3Value : Float;
+    notes : Text;
+    status : Text;
+    timestamp : Int
+  };
+type SitaraSimRun__180595024 =
+  {
+    dispersionStats : Text;
+    id : Nat;
+    inputParams : Text;
+    maxAltitude : Float;
+    maxPitch : Float;
+    maxRoll : Float;
+    maxVelocity : Float;
+    maxYaw : Float;
+    missionProfile : Text;
+    simulationType : Text;
+    status : Text;
+    timestamp : Int;
+    trajectoryPoints : Text;
+    vehicleType : Text;
+    windBias : Float
+  };
+type SystemsData__814169527 =
+  {
+    checksumValid : Bool;
+    cpuLoad : Float;
+    id : Text;
+    memoryUsage : Float;
+    powerBudget : Float;
+    thermalLoad : Float;
+    timestamp : Int
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__608627923 = Timestamp__301639476;
+type Timestamp__696410451 = Timestamp__301639476;
+type UserId__158757552 = Text;
+type UserId__610038562 = UserId__158757552;
+type UserId__911210446 = UserId__158757552;
+type UserRole__451090586 = {#Admin; #Engineer; #MissionDirector; #Viewer};
+type UserRole__549269184 = UserRole__451090586;
+type User__455962502 =
+  {
+    createdAt : Timestamp__608627923;
+    var department : ?Department__155835249;
+    var displayName : Text;
+    id : UserId__911210446;
+    var isActive : Bool;
+    var lastLogin : ?Timestamp__608627923;
+    var passwordHash : Text;
+    var role : UserRole__549269184
+  };
+actor {
+  stable activity :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActivityEntry__793221130]];
+      var elementIndex : Nat__490723111
+    };
+  stable aiData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AIData__716952958]];
+      var elementIndex : Nat__490723111
+    };
+  stable aiDecisions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AIDecision__939000140]];
+      var elementIndex : Nat__490723111
+    };
+  stable alerts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Alert__197074414]];
+      var elementIndex : Nat__490723111
+    };
+  stable commData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CommunicationsData__1033450009]];
+      var elementIndex : Nat__490723111
+    };
+  stable commands :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Command__632355602]];
+      var elementIndex : Nat__490723111
+    };
+  stable logs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LogEntry__553484552]];
+      var elementIndex : Nat__490723111
+    };
+  stable missData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MissionData__542783805]];
+      var elementIndex : Nat__490723111
+    };
+  stable moduleStates :
+    {
+      var root : Node__46230540<Text, ModuleState__474185413>;
+      var size : Nat__490723111
+    };
+  stable navData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?NavigationData__1042539788]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextActivityId : {var val : Nat};
+  stable nextAlertId : {var val : Nat};
+  stable nextCommandId : {var val : Nat};
+  stable nextLogId : {var val : Nat};
+  stable physicsSimRuns :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PhysicsSimRun__811372081]];
+      var elementIndex : Nat__490723111
+    };
+  stable powerData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PowerData__76371261]];
+      var elementIndex : Nat__490723111
+    };
+  stable robotData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RoboticsData__701759973]];
+      var elementIndex : Nat__490723111
+    };
+  stable roverHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RoverState__498696800]];
+      var elementIndex : Nat__490723111
+    };
+  stable scenarioProfiles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ScenarioProfile__892699808]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root : Node__46230540<SessionId__1031006759, Session__71599859>;
+      var size : Nat__490723111
+    };
+  stable simData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SimResult__18783523]];
+      var elementIndex : Nat__490723111
+    };
+  stable sitaraSimRuns :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SitaraSimRun__180595024]];
+      var elementIndex : Nat__490723111
+    };
+  stable sysData :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SystemsData__814169527]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__911210446, User__455962502>;
+      var size : Nat__490723111
+    }
+};

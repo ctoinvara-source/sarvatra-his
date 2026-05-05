@@ -1,0 +1,29 @@
+{
+  "overview": "SARVATRA – SARVADHA SANADH ADVANCED MISSION SYSTEM is a production-level intelligent space mission control system featuring real-time physics simulation, SITARA-style 6D trajectory prediction, Three.js 3D visualization, a Jarvis-like AI decision engine, rover control, multi-screen mission control UI, and authentic Indian space (ISRO) theming. Built for student prototype showcase with all department dashboards, admin control, animated start/loading screens, and copyright branding for Invara Group of Industries.",
+  "features": [
+    "Animated start screen with glowing India map and space background",
+    "SITARA 6D trajectory prediction with collision risk detection",
+    "Real-time 2D canvas and Three.js 3D visualization",
+    "Physics engine with F=ma, friction, drag, and angular motion",
+    "Rover control with arrow keys and waypoint-click navigation",
+    "Jarvis AI control panel with risk detection and approve/reject flow",
+    "7 department dashboards with simulation labs and data entry",
+    "Admin control portal with user and role management",
+    "Indian space theme with saffron, white, and green accents",
+    "Copyright branding for Invara Group of Industries"
+  ],
+  "category": "mission-control-aerospace-simulation",
+  "tags": [
+    "space",
+    "simulation",
+    "isro",
+    "mission-control",
+    "three-js",
+    "physics",
+    "trajectory",
+    "rover",
+    "ai",
+    "india"
+  ],
+  "last_updated": "2026-05-04T10:05:27.764Z"
+}

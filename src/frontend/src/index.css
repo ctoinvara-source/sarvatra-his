@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: JetBrainsMono;
+    --font-body: GeistMono;
+    --font-mono: GeistMono;
+    --radius: 0.25rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.35 0 0;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.95 0 0;
+    --secondary-foreground: 0.25 0 0;
+    --muted: 0.95 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.35 0 0;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.35 0 0;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.35 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.35 0 0;
+    --saffron: 0.65 0.22 50;
+    --saffron-dark: 0.55 0.18 50;
+    --green-india: 0.45 0.15 150;
+    --white-data: 0.95 0.01 0;
+  }
+
+  .dark {
+    --background: 0.08 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.16 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.65 0.22 230;
+    --primary-foreground: 0.08 0 0;
+
+    --secondary: 0.16 0 0;
+    --secondary-foreground: 0.82 0 0;
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.48 0 0;
+
+    --accent: 0.72 0.27 120;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.55 0.24 22;
+    --destructive-foreground: 0.92 0 0;
+
+    --border: 0.2 0.05 230;
+    --input: 0.18 0 0;
+    --ring: 0.65 0.22 230;
+
+    --chart-1: 0.55 0.24 22;
+    --chart-2: 0.72 0.27 120;
+    --chart-3: 0.65 0.22 230;
+    --chart-4: 0.65 0.22 55;
+    --chart-5: 0.5 0.22 30;
+
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.65 0.22 230;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.72 0.27 120;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.2 0.05 230;
+    --sidebar-ring: 0.65 0.22 230;
+    --saffron: 0.65 0.22 50;
+    --saffron-dark: 0.55 0.18 50;
+    --green-india: 0.45 0.15 150;
+    --white-data: 0.95 0.01 0;
+    --orange-isro: 0.55 0.2 35;
+    --orange-isro-glow: 0.6 0.22 35;
+    --space-blue: 0.25 0.15 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @font-face {
+    font-family: "JetBrainsMono";
+    src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "GeistMono";
+    src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  .card-glass {
+    @apply bg-card backdrop-blur-sm border border-primary border-opacity-20;
+  }
+
+  .card-glass-elevated {
+    @apply bg-card backdrop-blur-md border border-primary border-opacity-30 shadow-lg;
+  }
+
+  .text-display {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  .text-data {
+    @apply font-mono text-sm tracking-widest tabular-nums;
+  }
+
+  .pulse-alert {
+    animation: pulse-alert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-alert {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes rocket-ascend {
+    0% {
+      transform: translateY(100vh) scaleY(1);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) scaleY(0.8);
+      opacity: 0;
+    }
+  }
+
+  .status-operational {
+    color: #00ff88;
+  }
+
+  .status-warning {
+    color: #ffa500;
+  }
+
+  .status-critical {
+    color: #ff3333;
+  }
+
+  .status-offline {
+    color: #666666;
+  }
+
+  .isro-badge {
+    @apply text-orange-isro font-bold tracking-widest uppercase text-xs;
+  }
+
+  .orange-glow {
+    @apply shadow-orange-glow;
+  }
+
+  .sitara-header {
+    @apply bg-gradient-to-r from-space-blue/20 to-orange-isro/10 border-b border-orange-isro/30;
+  }
+
+  .trajectory-3d {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border: 1px solid oklch(var(--border));
+    border-radius: 0.25rem;
+  }
+
+  .jarvis-card {
+    @apply backdrop-blur-md border-2 border-saffron rounded-sm p-4 shadow-lg;
+    background-color: oklch(var(--card) / 0.8);
+    animation: pulse-jarvis-border 2s ease-in-out infinite;
+  }
+
+  .india-map-glow {
+    @apply relative;
+    filter: drop-shadow(0 0 20px oklch(var(--saffron) / 0.6))
+      drop-shadow(0 0 40px oklch(var(--green-india) / 0.3));
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .starfield-bg {
+    @apply relative bg-background overflow-hidden;
+    background: radial-gradient(
+      circle at 20% 50%,
+      oklch(var(--space-blue) / 0.4) 0%,
+      oklch(var(--background)) 50%
+    );
+  }
+
+  .rocket-launch {
+    @apply relative;
+    animation: rocket-ascend 4s ease-in-out forwards;
+  }
+
+  .indian-flag-accent {
+    @apply flex gap-0;
+  }
+
+  .flag-saffron {
+    @apply bg-saffron h-1 flex-1;
+  }
+
+  .flag-white {
+    @apply bg-white-data h-1 flex-1;
+  }
+
+  .flag-green {
+    @apply bg-green-india h-1 flex-1;
+  }
+
+  .invara-copyright {
+    @apply text-white-data/80 text-xs tracking-widest font-mono text-center py-2;
+  }
+}
